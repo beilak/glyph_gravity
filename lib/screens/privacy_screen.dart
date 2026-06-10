@@ -41,31 +41,21 @@ class PrivacyScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     const Text(
-                      '• Mobile builds may show Google Mobile Ads between levels or for an optional hint.',
+                      '• Version 1 contains no advertising SDK and shows no ads.',
                     ),
                     const SizedBox(height: 10),
                     const Text(
-                      '• The third-party advertising SDK may process device and advertising data under its policy.',
+                      '• The game does not sell or share personal information.',
                     ),
                     const SizedBox(height: 10),
                     const Text(
-                      '• Web builds use no mobile advertising SDK at runtime.',
-                    ),
-                    const SizedBox(height: 22),
-                    const Text(
-                      'Before release, replace the placeholder policy URL and complete the required consent flow for applicable regions.',
+                      '• Removing the app also removes its locally stored progress and settings.',
                     ),
                     const SizedBox(height: 22),
                     FilledButton(
                       onPressed: () =>
                           launchUrl(Uri.parse(PrivacyConfig.policyUrl)),
                       child: const Text('Privacy Policy'),
-                    ),
-                    const SizedBox(height: 8),
-                    TextButton(
-                      onPressed: () =>
-                          launchUrl(Uri.parse(PrivacyConfig.adsPrivacyUrl)),
-                      child: const Text('Google privacy policy'),
                     ),
                   ],
                 ),

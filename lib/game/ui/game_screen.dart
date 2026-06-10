@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 
 import '../../app/app_routes.dart';
 import '../../app/theme.dart';
-import '../../services/ads/ad_service.dart';
 import '../../services/progress_service.dart';
 import '../../services/settings_service.dart';
 import '../engine/level_runner.dart';
@@ -21,14 +20,12 @@ class GameScreen extends StatefulWidget {
     required this.level,
     required this.progress,
     required this.settings,
-    required this.ads,
     super.key,
   });
 
   final LevelDefinition level;
   final ProgressService progress;
   final SettingsService settings;
-  final AdService ads;
 
   @override
   State<GameScreen> createState() => _GameScreenState();
@@ -46,8 +43,6 @@ class _GameScreenState extends State<GameScreen>
     WidgetsBinding.instance.addObserver(this);
     _runner = LevelRunner(widget.level)..addListener(_onRunnerChanged);
     _ticker = createTicker(_runner.frame)..start();
-    widget.ads.loadInterstitial();
-    widget.ads.loadRewarded();
   }
 
   void _onRunnerChanged() {
@@ -81,11 +76,7 @@ class _GameScreenState extends State<GameScreen>
     super.dispose();
   }
 
-  Future<void> _next() async {
-    if (widget.level.id % 3 == 0) {
-      await widget.ads.showInterstitialIfAvailable();
-    }
-    if (!mounted) return;
+  void _next() {
     if (widget.level.id >= 15) {
       Navigator.pushNamedAndRemoveUntil(
         context,
@@ -101,13 +92,9 @@ class _GameScreenState extends State<GameScreen>
     );
   }
 
-  Future<void> _hint() async {
-    final earned = await widget.ads.showRewardedForHint();
-    if (!mounted) return;
-    if (earned || !widget.ads.isSupported) {
-      _runner.applyHint();
-      _runner.setPaused(false);
-    }
+  void _hint() {
+    _runner.applyHint();
+    _runner.setPaused(false);
   }
 
   void _restart() {

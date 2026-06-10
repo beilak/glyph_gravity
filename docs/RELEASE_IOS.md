@@ -1,11 +1,14 @@
 # iOS Release
 
-1. Open `ios/Runner.xcworkspace` in Xcode and set the final bundle ID, team, signing, and capabilities.
-2. Replace the Google test app ID in `Info.plist` and test ad units in `mobile_ad_service.dart`.
-3. Set the app icon and verify the generated launch screen on phone and tablet.
-4. Review privacy manifests and App Store privacy labels for every final dependency.
-5. Add ATT copy only if the production advertising configuration requests tracking.
-6. Build:
+1. Join the paid Apple Developer Program before uploading to TestFlight.
+2. Open `ios/Runner.xcworkspace` and confirm bundle ID
+   `com.beilak.glyphgravity`, team, and automatic signing.
+3. Verify the icon and launch screen on iPhone and iPad.
+4. Publish `privacy.html` and `support.html` with GitHub Pages.
+5. In App Store Connect, report that version 1 does not collect data and does
+   not contain advertising or tracking.
+6. Review privacy manifests for the final dependency set.
+7. Build:
 
 ```bash
 flutter clean
@@ -15,4 +18,6 @@ flutter test
 flutter build ios --release --build-name=1.0.0 --build-number=1
 ```
 
-Archive from Xcode, validate, then distribute through TestFlight. Signing and App Store upload require an Apple Developer account.
+Archive from Xcode, validate, then distribute through TestFlight. A free Apple
+ID can run development builds on personal devices, but TestFlight and App Store
+Connect uploads require paid Apple Developer Program membership.

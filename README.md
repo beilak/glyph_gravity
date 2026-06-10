@@ -254,9 +254,8 @@ flutter pub get
 cd ios && pod install && cd ..
 ```
 
-See `docs/` for store, privacy, advertising, signing, and platform release
-tasks. Mobile builds currently use Google's test advertising identifiers and
-must not be submitted to stores without completing the release checklist.
+See `docs/` for store, privacy, signing, and platform release tasks. Version 1
+is ad-free and stores progress and settings only on the local device.
 
 ## Architecture
 
@@ -265,8 +264,9 @@ must not be submitted to stores without completing the release checklist.
 - `lib/game/levels`: deterministic 15-level catalog.
 - `lib/game/rendering`: procedural `CustomPainter` visuals.
 - `lib/game/ui`: gameplay HUD and overlays.
-- `lib/services`: local progress/settings and conditional ad adapters.
+- `lib/services`: local progress, settings, and privacy configuration.
 - `lib/screens`: menu, level select, settings, privacy, and credits.
 
-Mobile ads use Google's test IDs. Web receives `NullAdService` through a
-conditional import. Replace all IDs and complete consent work before release.
+The public privacy and support pages are in `docs/privacy.html` and
+`docs/support.html`. They can be hosted with GitHub Pages from the `docs/`
+folder.

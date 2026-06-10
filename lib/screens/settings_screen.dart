@@ -60,9 +60,9 @@ class SettingsScreen extends StatelessWidget {
                         ),
                         const Divider(),
                         ListTile(
-                          title: const Text('Ads & privacy'),
+                          title: const Text('Privacy'),
                           subtitle: const Text(
-                            'Review local storage and mobile advertising details.',
+                            'Review how local progress and settings are stored.',
                           ),
                           trailing: const Icon(Icons.chevron_right),
                           onTap: () =>
@@ -74,6 +74,13 @@ class SettingsScreen extends StatelessWidget {
                           trailing: const Icon(Icons.open_in_new, size: 18),
                           onTap: () =>
                               launchUrl(Uri.parse(PrivacyConfig.policyUrl)),
+                        ),
+                        ListTile(
+                          title: const Text('Support'),
+                          subtitle: const Text(PrivacyConfig.supportUrl),
+                          trailing: const Icon(Icons.open_in_new, size: 18),
+                          onTap: () =>
+                              launchUrl(Uri.parse(PrivacyConfig.supportUrl)),
                         ),
                         ListTile(
                           title: const Text('Reset progress'),

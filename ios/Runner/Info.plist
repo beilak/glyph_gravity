@@ -16,9 +16,6 @@
 	<string>6.0</string>
 	<key>CFBundleName</key>
 	<string>Glyph Gravity</string>
-	<!-- Google test app ID. Replace before production release. -->
-	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-3940256099942544~1458002511</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

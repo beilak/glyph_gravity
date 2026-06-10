@@ -8,7 +8,6 @@ import '../screens/main_menu_screen.dart';
 import '../screens/privacy_screen.dart';
 import '../screens/settings_screen.dart';
 import '../screens/splash_screen.dart';
-import '../services/ads/ad_service.dart';
 import '../services/progress_service.dart';
 import '../services/settings_service.dart';
 import 'app_routes.dart';
@@ -18,13 +17,11 @@ class GlyphGravityApp extends StatelessWidget {
   const GlyphGravityApp({
     required this.progress,
     required this.settings,
-    required this.ads,
     super.key,
   });
 
   final ProgressService progress;
   final SettingsService settings;
-  final AdService ads;
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +48,6 @@ class GlyphGravityApp extends StatelessWidget {
               level: LevelCatalog.byId(levelId),
               progress: progress,
               settings: settings,
-              ads: ads,
             );
           },
           _ => (_) => MainMenuScreen(progress: progress),

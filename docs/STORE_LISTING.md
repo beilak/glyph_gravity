@@ -30,7 +30,7 @@ Features:
 - Reduce-motion and haptics settings
 - Responsive play on phone, tablet, and Web
 
-Contains optional advertising on Android and iOS. No account is required.
+No ads. No account is required.
 
 ## Screenshot plan
 

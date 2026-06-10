@@ -1,6 +1,6 @@
 # Web Release
 
-The Web build uses local preferences and `NullAdService`. It contains no active mobile ad integration.
+The Web build uses local preferences and contains no advertising integration.
 
 ```bash
 flutter pub get
@@ -11,4 +11,5 @@ flutter build web --release
 
 Deploy `build/web` to HTTPS static hosting. Configure the correct `--base-href` when hosting below a path, add cache headers carefully for `flutter_service_worker.js`, and verify portrait mobile plus wide desktop layouts.
 
-Replace the generated favicon and manifest icons with exports of the original procedural launcher design. Add a production privacy/support URL and test keyboard, touch, mouse, refresh, and local-storage behavior.
+The favicon and manifest icons use the same original launcher artwork as the
+mobile builds. Test keyboard, touch, mouse, refresh, and local-storage behavior.

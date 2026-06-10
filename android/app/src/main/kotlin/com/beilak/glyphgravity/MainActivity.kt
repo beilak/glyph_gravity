@@ -1,4 +1,4 @@
-package com.glyphgravity.glyph_gravity
+package com.beilak.glyphgravity
 
 import io.flutter.embedding.android.FlutterActivity
 
